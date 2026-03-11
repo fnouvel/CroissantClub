@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --burgundy: #6B2737;
+  --gold: #C9A84C;
+  --cream: #F5F0E8;
+  --charcoal: #1A1A2E;
+  --ivory: #FEFAE0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--ivory);
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 40px,
+    rgba(201, 168, 76, 0.02) 40px,
+    rgba(201, 168, 76, 0.02) 80px
+  );
+  color: var(--charcoal);
+}
+
+/* Art Deco scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--ivory);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--gold);
+  border-radius: 0;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--burgundy);
+}
+
+/* Art Deco geometric top stripe on header */
+.art-deco-stripe {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--gold) 0px,
+    var(--gold) 4px,
+    transparent 4px,
+    transparent 12px
+  );
+  height: 3px;
+}
+
+/* Decorative diamond list */
+.art-deco-list li::before {
+  content: '◆';
+  color: var(--gold);
+  margin-right: 0.5rem;
+  font-size: 0.6em;
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-burgundy text-gold font-serif-display font-bold uppercase tracking-widest px-8 py-3 border-2 border-gold transition-all hover:bg-burgundy-dark hover:shadow-gold focus:outline-none focus:ring-2 focus:ring-gold focus:ring-offset-2 focus:ring-offset-ivory;
+  }
+
+  .btn-secondary {
+    @apply bg-transparent text-gold font-serif-display font-bold uppercase tracking-widest px-8 py-3 border-2 border-gold transition-all hover:bg-gold hover:text-charcoal focus:outline-none focus:ring-2 focus:ring-gold;
+  }
+
+  .section-heading {
+    @apply font-serif-display font-bold text-charcoal uppercase tracking-widest;
+  }
+
+  .card-base {
+    @apply bg-cream border-2 border-gold relative transition-shadow hover:shadow-gold;
+  }
+}
